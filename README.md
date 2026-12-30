@@ -33,6 +33,32 @@ Use mod **ids** (for example `sodium`, not "Sodium"). These are always allowed: 
 
 The client sends its own mod list, so a modified client can lie about it. ModWarden stops accidental and casual use of forbidden mods. It is not an anti-cheat.
 
+## Building from source
+
+Requires **Java 25+** (Gradle downloads the JDK toolchains needed for older Minecraft versions automatically).
+
+```bash
+git clone https://github.com/touchfalls/modwarden.git
+cd modwarden
+./gradlew buildAndCollect
+```
+
+On Windows, run `gradlew.bat buildAndCollect`.
+
+Built jars are placed in `build/libs/<version>/` (use the `.jar` without `-sources`):
+- `+1.21.1` — Minecraft 1.21–1.21.10
+- `+1.21.11` — Minecraft 1.21.11
+- `+26.1.2` — Minecraft 26.1–26.1.2
+- `+26.2` — Minecraft 26.2
+- `+26.3` — Minecraft 26.3
+
+To build a single target version or run the tests:
+
+```bash
+./gradlew :26.3:buildAndCollect
+./gradlew test
+```
+
 ## Credits
 
 A fork of [ModChecker](https://github.com/VladKagaykin/mod_checker) by AVCD, under the MIT license.
